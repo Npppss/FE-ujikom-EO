@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Events - EPICVIBE ORGANIZER{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="gradient-card text-white p-4">
+                <h1 class="mb-2">🎪 Discover Amazing Events</h1>
+                <p class="mb-0 opacity-75">Find and join events that match your interests</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <span class="input-group-text" style="background: linear-gradient(135deg, var(--epicvibe-600), var(--epicvibe-700)); color: white; border: none;">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="🔍 Search events..." style="border: 2px solid var(--epicvibe-200);">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-epicvibe w-100">
+                                <i class="fas fa-filter me-2"></i>Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% if events %}
+            {% for event in events %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-lg stats-card" style="background: linear-gradient(135deg, #dbeafe, #e0e7ff);">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event.title|default:"Sample Event" }}</h5>
+                        <p class="card-text">{{ event.description|default:"Join us for an amazing event experience!" }}</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>{{ event.start_date|default:"2024-09-15" }}<br>
+                                <i class="fas fa-map-marker-alt me-1"></i>{{ event.location|default:"Virtual Event" }}
+                            </small>
+                        </div>
+                        <a href="{% url 'events:detail' event.id|default:1 %}" class="btn btn-epicvibe">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <!-- Sample Events -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-lg stats-card" style="background: linear-gradient(135deg, #dbeafe, #e0e7ff);">
+                    <div class="card-body">
+                        <h5 class="card-title">🚀 Tech Conference 2024</h5>
+                        <p class="card-text">Join industry leaders for the biggest tech conference of the year!</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>September 15, 2024<br>
+                                <i class="fas fa-map-marker-alt me-1"></i>Jakarta Convention Center
+                            </small>
+                        </div>
+                        <a href="{% url 'events:detail' 1 %}" class="btn btn-epicvibe">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-lg stats-card" style="background: linear-gradient(135deg, #fef3c7, #fed7aa);">
+                    <div class="card-body">
+                        <h5 class="card-title">📈 Digital Marketing Summit</h5>
+                        <p class="card-text">Learn the latest digital marketing strategies from experts.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>September 20, 2024<br>
+                                <i class="fas fa-map-marker-alt me-1"></i>Virtual Event
+                            </small>
+                        </div>
+                        <a href="{% url 'events:detail' 2 %}" class="btn btn-epicvibe">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-lg stats-card" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
+                    <div class="card-body">
+                        <h5 class="card-title">🤖 AI Workshop Series</h5>
+                        <p class="card-text">Hands-on workshop on artificial intelligence and machine learning.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>September 25, 2024<br>
+                                <i class="fas fa-map-marker-alt me-1"></i>Bandung Tech Hub
+                            </small>
+                        </div>
+                        <a href="{% url 'events:detail' 3 %}" class="btn btn-epicvibe">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

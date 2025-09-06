@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}My Certificates - EPICVIBE ORGANIZER{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="gradient-card text-white p-4">
+                <h1 class="mb-2">🏆 My Certificates</h1>
+                <p class="mb-0 opacity-75">Your achievements and completed events</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% if certificates %}
+            {% for certificate in certificates %}
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="card h-100 border-0 shadow-lg stats-card" style="background: linear-gradient(135deg, #fef3c7, #fed7aa);">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title">{{ certificate.event_name }}</h5>
+                                <p class="text-muted mb-0">
+                                    <i class="fas fa-calendar me-1"></i>Issued: {{ certificate.issued_date }}
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-certificate me-1"></i>{{ certificate.certificate_code }}
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-award fa-3x" style="color: #f59e0b;"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'certificates:detail' certificate.id %}" class="btn btn-epicvibe flex-fill">
+                                <i class="fas fa-eye me-2"></i>View
+                            </a>
+                            <a href="{% url 'certificates:download' certificate.id %}" class="btn btn-success flex-fill">
+                                <i class="fas fa-download me-2"></i>Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-award fa-4x text-muted mb-3"></i>
+                        <h4 class="text-muted">No Certificates Yet</h4>
+                        <p class="text-muted">Complete events to earn certificates</p>
+                        <a href="{% url 'events:list' %}" class="btn btn-epicvibe">
+                            <i class="fas fa-search me-2"></i>Browse Events
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

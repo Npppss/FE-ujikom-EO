@@ -1,0 +1,7 @@
+# Create .gitignore untuk Django
+echo "__pycache__/" > .gitignore
+echo "*.pyc" >> .gitignore
+echo "db.sqlite3" >> .gitignore
+echo ".env" >> .gitignore
+echo "staticfiles/" >> .gitignore
+echo "media/" >> .gitignore
